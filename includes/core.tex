@@ -29,7 +29,7 @@ identifikovať a~odstraňovať chyby či zraniteľnosti,
 praxi \cite{what_is_open_source}.
 
 \subsection{Softvérové platformy pre automatizáciu a vizualizáciu}
-tu napiseme co budem pouzivat a schemu realizacii
+
 \subsubsection{Home Assistant}
 Home Assistant je open-source softvérová platforma určená 
 na~automatizáciu a~centralizované riadenie inteligentnej domácnosti. 
@@ -381,6 +381,83 @@ virtuálne stroje a~systémové kontajnery na~úrovni serverovej infraštruktúr
 \end{table}
 
 \section{Hardvérové komponenty}
+\subsection{ESP32}
+Ako fyzický uzol automatizácie je v~praktickej časti práce použitý mikrokontrolér 
+ESP32 od~spoločnosti Espressif Systems. Ide o~systém na~čipe (SoC), ktorý integruje 
+procesorové jadrá, vnútornú pamäť, bezdrôtové komunikačné rozhrania, periférne 
+radiče a hardvérové bezpečnostné mechanizmy. Samotný čip ESP32  
+nemožno stotožňovať s vývojovou doskou typu Arduino, keďže predstavuje 
+samostatný hardvérový komponent, na ktorom možno vybudovať sieťové zariadenie. 
+V rámci automatizačného systému takéto zariadenie získava údaje zo snímačov, 
+riadi akčné členy a zabezpečuje komunikáciu s nadradeným systémom \cite{ds_esp}.
+
+\subsubsection{Procesor a pamäť}
+Základom čipu ESP32 sú dve 32-bitové jadrá Xtensa LX6 s~taktovacou frekvenciou 
+do 240 MHz \cite{ds_esp}. Na~hardvérovej úrovni umožňuje dvojjadrová architektúra 
+oddeliť sieťové operácie od~práce s~perifériami, aby navzájom nesúťažili o~ten istý 
+výpočtový prostriedok. V~prostredí ESPHome však vývojár nerozdeľuje úlohy medzi 
+jadrá manuálne – stará sa o~ten samotný systém. Preto je v~tejto práci dôležitá 
+predovšetkým celková výkonnostná rezerva, ktorá je pre~aktuálne úlohy postačujúca.
+
+Pamäť čipu je rozdelená na~niekoľko častí. Interná pamäť SRAM má kapacitu 520 kB, 
+ďalších 16 kB SRAM sa nachádza v~doméne RTC a~pamäť ROM má kapacitu 448 kB \cite{ds_esp}. 
+V~pamäti SRAM sú počas behu uložené premenné a~sieťové vyrovnávacie pamäte (buffery), 
+zatiaľ čo v~pamäti ROM je zapísaný systémový kód a~zavádzač (bootloader). 
+Na~dlhodobé ukladanie dát slúži externá pamäť SPI flash. V bežne používanom module 
+ESP32-WROOM-32 je jej kapacita 4 MB \cite{ds_esp}. To~postačuje na~firmvér ESPHome, 
+konfiguráciu zariadenia aj bezdrôtové aktualizácie (OTA).
+
+\subsubsection{Bezdrôtová komunikácia}
+Pre tému tejto práce je najcennejšou vlastnosťou čipu ESP32 vstavané rozhranie 
+Wi‑Fi štandardu 802.11 b/g/n v pásme 2,4 GHz s prenosovou rýchlosťou až 150 Mbit/s 
+\cite{ds_esp}. Čip navyše podporuje aj rozhranie Bluetooth 4.2 (BR/EDR) 
+a~Bluetooth Low Energy \cite{ds_esp}. Hlavným komunikačným kanálom v práci 
+zostáva Wi‑Fi, pričom Bluetooth môže byť užitočné na pripojenie jednoduchých 
+snímačov bez samostatných rádiových modulov. Vďaka vstavanému rádiovému modulu 
+funguje ESP32 ako autonómny uzol lokálnej siete: prijíma príkazy, odosiela namerané 
+hodnoty zo~snímačov a~dokáže aktualizovať svoj vlastný firmvér bez~fyzického 
+pripojenia. 
+
+\subsubsection{Periférie a rozhrania}
+Využiteľnosť mikrokontroléra v~automatizácii závisí aj od~možností pripojenia 
+externých zariadení. Čip ESP32 disponuje viacerými hardvérovými rozhraniami 
+a~periférnymi modulmi, medzi ktoré patria GPIO, analógovo-digitálny prevodník (ADC), 
+digitálno-analógový prevodník (DAC), PWM radič, UART, I²C, SPI \cite{ds_esp}. 
+Základným rozhraním na~pripojenie jednoduchých periférnych zariadení je GPIO. 
+Ide o~univerzálne vstupno-výstupné vývody, ktoré možno nakonfigurovať ako 
+vstupy alebo výstupy. Umožňujú napríklad pripojenie tlačidiel, koncových spínačov, 
+LED diód a relé. Analógové snímače osvetlenia alebo teploty možno pripojiť 
+prostredníctvom analógovo-digitálneho prevodníka, ktorý prevádza vstupné 
+analógové napätie na digitálnu hodnotu. Digitálno-analógový prevodník 
+vykonáva opačnú operáciu a umožňuje generovať analógové napätie využiteľné 
+napríklad ako riadiaci signál. Na plynulú reguláciu jasu LED diód alebo otáčok 
+ventilátora sa využíva pulzne šírková modulácia (PWM).
+
+Na~komunikáciu s~digitálnymi snímačmi, displejmi a~ďalšími periférnymi 
+zariadeniami slúžia sériové rozhrania. Rozhranie UART sa využíva komunikačných 
+adaptérov a~externých riadiacich jednotiek. Zbernica I²C využíva dva signálové 
+vodiče, prostredníctvom ktorých možno pripojiť viacero zariadení súčasne, 
+napríklad LCD displej. Rozhranie SPI umožňuje dosahovať vyššie prenosové 
+rýchlosti, preto sa využíva pri komunikácii s SD kartami, grafickými displejmi a 
+rýchlymi snímačmi. 
+
+\subsubsection{Napájanie}
+Samotný čip ESP32 pracuje s~napájacím napätím v~rozsahu 2,3 až 3,6 V. 
+Na~zabezpečenie stabilnej prevádzky pri využívaní rozhrania Wi-Fi sa odporúča 
+napájacie napätie 3,3 V a~zdroj schopný zabezpečiť prúd aspoň 500 mA, keďže 
+počas bezdrôtového prenosu dát je spotreba rádiového modulu výrazne vyššia než 
+v~pokojovom stave \cite{ds_esp}. V~praktickej časti práce sa však používa hotová 
+vývojová doska, ktorá umožňuje napájanie prostredníctvom vstupu s~napätím 5 V. 
+Takéto napätie možno jednoducho získať z portu USB alebo zo štandardného napájacieho 
+zdroja. Zníženie napätia na požadovanú úroveň 3,3 V zabezpečuje napäťový 
+regulátor integrovaný priamo na doske, takže nie je potrebné používať ďalší 
+externý menič napätia. Tým sa zabezpečuje vhodné napájanie mikrokontroléra 
+a~znižuje riziko jeho reštartov alebo výpadkov komunikácie spôsobených poklesom 
+napájacieho napätia.
+
+\section{Praktická ukážka}
+\subsection{Návrh architektúry riešenia}
+
 
 
 

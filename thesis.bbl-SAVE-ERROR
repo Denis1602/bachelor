@@ -223,6 +223,57 @@
       \verb https://docs.docker.com/get-started/docker-overview/
       \endverb
     \endentry
+    \entry{docker_compose}{report}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{Docker Compose}
+      \field{type}{Online article}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.docker.com/compose/
+      \endverb
+      \verb{url}
+      \verb https://docs.docker.com/compose/
+      \endverb
+    \endentry
+    \entry{kubernetes}{report}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{Kubernetes Overview}
+      \field{type}{Online article}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://kubernetes.io/docs/concepts/overview/
+      \endverb
+      \verb{url}
+      \verb https://kubernetes.io/docs/concepts/overview/
+      \endverb
+    \endentry
+    \entry{proxmox}{report}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{Proxmox Virtual Environment}
+      \field{type}{Online article}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.proxmox.com/en/products/proxmox-virtual-environment/overview
+      \endverb
+      \verb{url}
+      \verb https://www.proxmox.com/en/products/proxmox-virtual-environment/overview
+      \endverb
+    \endentry
     \entry{zakon1312002}{report}{}{}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
@@ -295,8 +346,8 @@
       \list{publisher}{1}{%
         {Slovenský ústav technickej normalizácie}%
       }
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labeltitlesource}{title}
       \field{subtitle}{Návod na tvorbu bibliografických odkazov na informačné pramene a~ich citovanie}
       \field{title}{STN ISO 690: 2022. Informácie a dokumentácia}
@@ -309,8 +360,8 @@
       \list{publisher}{1}{%
         {Slovenský ústav technickej normalizácie}%
       }
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labeltitlesource}{title}
       \field{title}{STN 01 6910: 2023. Pravidlá písania a~úpravy písomností}
       \field{year}{2023}
@@ -466,8 +517,8 @@
       \strng{authornamehash}{01af3637bd3cdaadb902d90f37d1b828}
       \strng{authorfullhash}{01af3637bd3cdaadb902d90f37d1b828}
       \strng{authorfullhashraw}{01af3637bd3cdaadb902d90f37d1b828}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{day}{20}
